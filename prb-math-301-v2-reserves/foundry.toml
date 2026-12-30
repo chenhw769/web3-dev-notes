@@ -1,0 +1,9 @@
+[profile.default]
+src = "src"
+libs = ["node_modules"]
+auto_detect_remappings = false
+remappings = ["@prb/math/=node_modules/@prb/math/", "forge-std/=node_modules/forge-std/"]
+evm_version = "paris"
+optimizer = true
+optimizer_runs = 10000
+fuzz = { runs = 10000, seed = "0x83" }
