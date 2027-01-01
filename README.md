@@ -10,9 +10,10 @@ Every directory is self-contained: read the README to see the counterintuitive i
 | :--- | :--- | :--- | :--- | :--- |
 | [`prb-math-301-v2-reserves`](./prb-math-301-v2-reserves/) | Why can a Uniswap V2 reserve ratio of `3,000` silently read as `0.000000003` in `UD60x18`? | [PaulRBerg/prb-math#301](https://github.com/PaulRBerg/prb-math/pull/301) · **Merged** (`2026-12-22`, README example) | Solidity · Foundry · PRBMath | `cd prb-math-301-v2-reserves && sh setup.sh && forge test` |
 | [`mcpc-570-x402-session-budget`](./mcpc-570-x402-session-budget/) | Why does an unsettled `0.60 USDC` x402 call still reduce a `$1.00` `mcpc` session budget to `$0.40` after a bridge restart? | [apify/mcpc#570](https://github.com/apify/mcpc/pull/570) · **Open** (as of `2026-12-30`, E2E tests & docs) | Node.js · x402 · EIP-3009 · MCP | `node mcpc-570-x402-session-budget/demo.mjs` |
+| [`uniswap-python-519-v3-sqrt-price`](./uniswap-python-519-v3-sqrt-price/) | With `a = 10**18` and `b = a - 1`, why does `encode_sqrt_ratioX96` return `2**96` and initialize a V3 pool at tick `0` instead of `-1`? | [uniswap-python/uniswap-python#519](https://github.com/uniswap-python/uniswap-python/pull/519) · **Open** (as of `2026-12-31`, bug fix & tests) | Python · Uniswap V3 · Q64.96 | `python3 uniswap-python-519-v3-sqrt-price/repro.py` |
 
 ## Conventions
 
 - **Real provenance, explicit scope:** Each case records the exact PR status, contribution type (docs, tests, or fix), pinned commit SHA, and what was *not* tested (e.g., local mocks vs. live pools or public networks).
-- **Zero real funds required:** All demos run locally (Foundry local EVM / Node.js local processes) without private keys carrying real value or mainnet RPC calls.
+- **Zero real funds required:** All demos run locally (Foundry local EVM / Node.js / Python) without private keys carrying real value or mainnet RPC calls.
 - **License:** Original example scripts and notes in this repository are MIT-licensed ([LICENSE](./LICENSE)). Upstream source snippets keep their respective licenses (e.g., [`prb-math-301-v2-reserves/PRBMath-LICENSE.md`](./prb-math-301-v2-reserves/PRBMath-LICENSE.md)).
